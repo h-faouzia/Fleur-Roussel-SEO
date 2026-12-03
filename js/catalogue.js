@@ -57,11 +57,29 @@ filtres.addEventListener('click', (evenement) => {
 });
 
 async function charger() {
-  const reponse = await fetch('data/bouquets.json');
-  const donnees = await reponse.json();
-  bouquets = donnees.bouquets;
-  afficherFiltres(donnees.occasions);
-  afficher('toutes');
+  try {
+    const reponse = await fetch('data/bouquets.json');
+
+    if (!reponse.ok) {
+      throw new Error('Impossible de charger le catalogue.');
+    }
+
+    const donnees = await reponse.json();
+
+    bouquets = donnees.bouquets;
+    afficherFiltres(donnees.occasions);
+    afficher('toutes');
+
+  } catch (erreur) {
+    console.error('Erreur lors du chargement des bouquets :', erreur);
+
+    liste.innerHTML = `
+      <li class="col-span-full rounded-xl bg-creme p-6 text-center">
+        <p class="font-semibold">Le catalogue est momentanément indisponible.</p>
+        <p class="mt-2 text-sm">Veuillez réessayer dans quelques instants.</p>
+      </li>
+    `;
+  }
 }
 
 charger();
