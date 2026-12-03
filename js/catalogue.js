@@ -13,7 +13,14 @@ function formaterPrix(prix) {
 function carte(bouquet) {
   return `
     <li class="overflow-hidden rounded-2xl bg-creme shadow-sm">
-      <img src="${bouquet.image}" alt="${bouquet.alt}" class="aspect-4/3 w-full object-cover" width="480" height="360">
+      <img
+  src="${bouquet.image}"
+  alt="${bouquet.alt}"
+  class="aspect-4/3 w-full object-cover"
+  width="480"
+  height="360"
+  loading="lazy"
+>
       <div class="p-6">
         <h3 class="font-titre text-xl font-bold">${bouquet.nom}</h3>
         <p class="mt-2 text-sm text-encre/80">${bouquet.description}</p>
