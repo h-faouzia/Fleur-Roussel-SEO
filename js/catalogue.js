@@ -44,9 +44,14 @@ function afficher(occasion) {
 function afficherFiltres(occasions) {
   const boutons = [{ id: 'toutes', libelle: 'Toutes' }, ...occasions];
   filtres.innerHTML = boutons.map((o) => `
-    <button type="button" data-occasion="${o.id}"
-      class="rounded-full border-2 border-framboise px-4 py-1 text-sm font-semibold text-framboise aria-pressed:bg-framboise aria-pressed:text-white"
-      aria-pressed="${o.id === 'toutes'}">${o.libelle}</button>`).join('');
+    <button
+  type="button"
+  data-occasion="${o.id}"
+  class="rounded-full border-2 border-framboise px-4 py-2 text-sm font-semibold text-framboise transition-colors hover:bg-petale focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-framboise aria-pressed:bg-framboise aria-pressed:text-white"
+  aria-pressed="${o.id === 'toutes'}"
+>
+  ${o.libelle}
+</button>.join('');
 }
 
 filtres.addEventListener('click', (evenement) => {
